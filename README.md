@@ -6,6 +6,14 @@
 
 **Status:** proposal, not built yet. The plan is to start with one team's work instructions and add more teams later.
 
+## Click through the design
+
+**[Open the clickable prototype](https://azct-1.github.io/my-sme/prototype/)** (design prototype, not a working agent)
+
+**How to use it:** This is a clickable design prototype, not a working agent. Ask one of the sample questions, then click Submit feedback to follow a fix from draft to tracked-changes review.
+
+Every answer is scripted from the made-up documents in `samples/`. The prototype shows the planned rules in action: answers cite their source, feedback is a button and never a prompt, a reviewer approves every change, readers keep seeing the old version until approval, and the FAQ auto-adds a question only after 10 *different* people ask it.
+
 ---
 
 ## The problem it solves
@@ -59,7 +67,7 @@ More detail and the reasoning behind each choice: [`docs/design-notes.md`](docs/
 - **People are counted by account, not name**, so the FAQ auto-add can't be skewed (see A6 in the debugging log).
 
 ## Running it
-There's nothing to run yet: My SME is a design proposal. Once built, it would be used from inside Microsoft Teams.
+There's no agent to run yet: My SME is a design proposal. The [clickable prototype](https://azct-1.github.io/my-sme/prototype/) shows the planned experience. Once built, the agent would be used from inside Microsoft Teams.
 
 ## Planned tech
 Microsoft Copilot Studio · Microsoft Teams · SharePoint · Word (Track Changes) · Outlook
@@ -67,6 +75,7 @@ Microsoft Copilot Studio · Microsoft Teams · SharePoint · Word (Track Changes
 ## Repo layout
 | Path | What's in it |
 |---|---|
+| `prototype/` | The clickable design prototype (plain HTML, CSS and JavaScript, no data sent anywhere) |
 | `docs/design-notes.md` | Each design decision and why it was made |
 | `docs/debugging-log.md` | Problems caught while planning, plus anticipated issues with planned fixes and tests |
 | `samples/work-instructions/` | Made-up work instructions in the same shape as real ones |

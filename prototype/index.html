@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: scripts and styles only from this site (plus fonts), and no network requests. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>My SME prototype</title>
+<meta name="description" content="Clickable design prototype of My SME, a proposed Teams agent. Not built yet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;700&family=Source+Serif+4:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<p class="banner" role="note"><b>Design prototype.</b> This agent has not been built. Every answer is scripted, and every document is made up.</p>
+<main>
+  <header>
+    <h1>My SME</h1>
+    <p class="sub">A proposed Teams agent that answers process questions from a team's work instructions, and turns feedback into reviewed document updates.</p>
+    <p class="howto"><b>How to use this prototype:</b> This is a clickable design prototype, not a working agent. Ask one of the sample questions, then click Submit feedback to follow a fix from draft to tracked-changes review.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Prototype views">
+    <button role="tab" id="t-ask" aria-controls="p-ask">Ask <span class="who">teammate</span></button>
+    <button role="tab" id="t-review" aria-controls="p-review">Review <span class="who">doc owner</span><span class="count" id="queue-count" hidden>1</span></button>
+    <button role="tab" id="t-faq" aria-controls="p-faq">FAQ <span class="who">auto-add</span></button>
+  </nav>
+
+  <!-- ===== Ask side ===== -->
+  <section id="p-ask" role="tabpanel" aria-labelledby="t-ask" class="ask">
+    <div class="chat">
+      <ol class="messages" id="messages" aria-live="polite"></ol>
+      <div class="chips" id="questions" aria-label="Sample questions"></div>
+      <div class="chat-foot">
+        <span class="hint">Lumen &amp; Pine IT Help Desk (fictional)</span>
+        <button type="button" class="ghost" id="open-feedback">Submit feedback</button>
+      </div>
+    </div>
+
+    <form class="feedback" id="feedback" hidden>
+      <h2>Submit feedback</h2>
+      <p class="note">Optional, never prompted. You can send it without asking a question first.</p>
+      <label for="fb-doc">Which instruction?</label>
+      <select id="fb-doc">
+        <option value="WI-102">WI-102: Returning or Extending a Laptop Loan</option>
+        <option value="WI-101">WI-101: Borrowing a Loaner Laptop</option>
+      </select>
+      <label for="fb-text">What's wrong or missing?</label>
+      <textarea id="fb-text" rows="3" maxlength="300"></textarea>
+      <div class="row">
+        <button type="submit" class="primary">Send to the owner</button>
+        <button type="button" class="ghost" id="cancel-feedback">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===== Review side ===== -->
+  <section id="p-review" role="tabpanel" aria-labelledby="t-review" class="review" hidden>
+    <p class="empty" id="review-empty">No feedback waiting. On the Ask tab, click <b>Submit feedback</b> to send some.</p>
+    <article class="draft" id="draft" hidden>
+      <div class="draft-head">
+        <div>
+          <h2 id="draft-title">WI-102: Returning or Extending a Laptop Loan</h2>
+          <p class="note" id="draft-from"></p>
+        </div>
+        <span class="status" id="draft-status">Draft for review</span>
+      </div>
+      <div class="doc" id="doc" tabindex="0" aria-label="Drafted change with tracked changes"></div>
+      <div class="row" id="draft-actions">
+        <button type="button" class="ghost" id="edit">Edit</button>
+        <button type="button" class="primary" id="approve">Approve</button>
+      </div>
+      <form class="edit" id="edit-form" hidden>
+        <label for="edit-text">Change the drafted wording</label>
+        <input id="edit-text" maxlength="60">
+        <div class="row"><button type="submit" class="primary">Update draft</button></div>
+      </form>
+      <ol class="timeline" id="timeline" hidden></ol>
+    </article>
+  </section>
+
+  <!-- ===== FAQ auto-add ===== -->
+  <section id="p-faq" role="tabpanel" aria-labelledby="t-faq" class="faq" hidden>
+    <div class="rule">
+      <h2>Auto-add rule</h2>
+      <p class="note">A question joins the FAQ once <b>10 different people</b> get the same answer. The same person asking again doesn't count.</p>
+      <p class="q">"Do I return the charger too?"</p>
+      <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
+      <p class="tally" id="tally"></p>
+      <div class="row">
+        <button type="button" class="ghost" id="same-person">Sam asks again</button>
+        <button type="button" class="primary" id="new-person">A new teammate asks</button>
+      </div>
+      <p class="note" id="faq-msg" aria-live="polite"></p>
+    </div>
+    <div class="faq-list">
+      <h2>IT Help Desk FAQ</h2>
+      <dl id="faq"></dl>
+    </div>
+  </section>
+
+  <footer>
+    All content is fictional: Lumen &amp; Pine Co. and its documents are made up.
+    Design notes and debugging log: <a href="https://github.com/azct-1/my-sme">github.com/azct-1/my-sme</a>
+  </footer>
+</main>
+</body>
+</html>

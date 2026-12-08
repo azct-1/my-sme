@@ -1,0 +1,112 @@
+/* style.css — the My SME prototype.
+   Direction: a calm workplace tool. Albert Sans for the interface; Source Serif 4
+   (upright, not italic) only inside the document view, so it reads like a Word file.
+   One accent, deep teal, on cool gray. Tracked changes use red strikethrough for
+   deletions and teal underline for insertions, like Word does.
+   Spacing scale: 4, 8, 12, 16, 24, 32, 48. */
+
+:root {
+  --bg: #f3f5f6; --card: #ffffff; --ink: #18212a; --muted: #56616c; --rule: #dde2e6;
+  --accent: #0f6e78; --accent-ink: #ffffff; --accent-soft: #e1f0f1;
+  --del: #b23a2e; --banner: #fff3d6; --banner-ink: #5c4300; --bubble: #e9edf0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12171b; --card: #1a2127; --ink: #e8ecef; --muted: #a5b0ba; --rule: #2b343c;
+    --accent: #5cc3cc; --accent-ink: #0b1a1c; --accent-soft: #19363a;
+    --del: #f19a8f; --banner: #3a2f12; --banner-ink: #f5dc9a; --bubble: #232c33;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Albert Sans", system-ui, sans-serif; }
+.banner { margin: 0; padding: 8px 16px; text-align: center; background: var(--banner); color: var(--banner-ink); font-size: 15px; }
+main { max-width: 920px; margin: 0 auto; padding: 32px 16px 48px; }
+h1 { font-size: clamp(32px, 5vw, 44px); line-height: 1.1; margin: 0 0 8px; letter-spacing: -0.01em; }
+h2 { font-size: 20px; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 16px; max-width: 64ch; }
+.howto { background: var(--card); border-left: 4px solid var(--accent); padding: 12px 16px; margin: 0 0 24px; }
+.howto b { color: var(--accent); }
+.note { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible, a:focus-visible, .doc:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px; }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---- tabs ---- */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--rule); margin: 0 0 24px; overflow-x: auto; }
+.tabs button { font: 600 15px "Albert Sans", system-ui, sans-serif; color: var(--muted); background: none; border: 0;
+  border-bottom: 3px solid transparent; padding: 12px 12px 9px; cursor: pointer; white-space: nowrap; display: flex; gap: 8px; align-items: baseline; }
+.tabs button:hover { color: var(--ink); background: var(--bubble); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.who { font-weight: 400; font-size: 13px; color: var(--muted); }
+.count { font-size: 12px; color: var(--accent-ink); background: var(--accent); border-radius: 999px; padding: 0 8px; }
+
+/* ---- buttons ---- */
+.primary, .ghost { font: 600 15px "Albert Sans", system-ui, sans-serif; border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+.primary { color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); }
+.primary:hover { filter: brightness(1.1); }
+.ghost { color: var(--accent); background: var(--card); border: 1px solid var(--rule); }
+.ghost:hover { background: var(--accent-soft); border-color: var(--accent); }
+.link { font: 600 14px "Albert Sans", system-ui, sans-serif; color: var(--accent); background: none; border: 0; padding: 0;
+  margin-top: 8px; cursor: pointer; text-decoration: underline; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+/* ---- ask ---- */
+.ask { display: grid; gap: 16px; }
+.chat { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.messages { list-style: none; margin: 0; padding: 16px; display: flex; flex-direction: column; gap: 12px; max-height: 360px; overflow-y: auto; }
+.msg { max-width: 80%; padding: 8px 12px; border-radius: 12px; }
+.msg p { margin: 0; }
+.msg.me { align-self: flex-end; background: var(--accent); color: var(--accent-ink); }
+.msg.bot { align-self: flex-start; background: var(--bubble); }
+.cite { font-size: 13px; color: var(--accent); font-weight: 600; margin-top: 4px !important; }
+.cite.none { color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--rule); }
+.chip { font: 14px "Albert Sans", system-ui, sans-serif; color: var(--ink); background: var(--bg); border: 1px solid var(--rule);
+  border-radius: 999px; padding: 4px 12px; cursor: pointer; text-align: left; }
+.chip:hover { background: var(--accent-soft); border-color: var(--accent); }
+.chat-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--rule); }
+.hint { color: var(--muted); font-size: 13px; }
+.feedback, .rule, .faq-list, .draft, .empty { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
+.feedback label, .edit label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+select, textarea, input { width: 100%; font: 15px "Albert Sans", system-ui, sans-serif; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px; }
+.empty { color: var(--muted); }
+
+/* ---- review ---- */
+.draft-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; flex-wrap: wrap; }
+.status { font-size: 13px; font-weight: 600; color: var(--banner-ink); background: var(--banner); border-radius: 999px; padding: 2px 12px; }
+.status.done { color: var(--accent); background: var(--accent-soft); }
+.doc { margin-top: 12px; padding: 24px; background: var(--bg); border-radius: 8px; font: 16px/1.6 "Source Serif 4", Georgia, serif; }
+.doc h3 { font: 600 15px "Albert Sans", system-ui, sans-serif; margin: 16px 0 4px; }
+.doc p { margin: 0 0 8px; }
+.doc .meta { font-family: "Albert Sans", system-ui, sans-serif; font-size: 14px; color: var(--muted); }
+del { color: var(--del); text-decoration: line-through; text-decoration-thickness: 2px; margin-right: 4px; }
+ins { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.timeline { list-style: none; margin: 16px 0 0; padding: 0; }
+.timeline li { padding: 8px 0 8px 28px; border-bottom: 1px solid var(--rule); position: relative; }
+.timeline li::before { content: ""; position: absolute; left: 4px; top: 14px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+
+/* ---- faq ---- */
+.faq { display: grid; gap: 16px; }
+@media (min-width: 760px) { .faq { grid-template-columns: 320px 1fr; align-items: start; } }
+.q { font-weight: 600; margin: 12px 0 8px; }
+.meter { height: 12px; background: var(--bubble); border-radius: 999px; overflow: hidden; }
+.meter span { display: block; height: 100%; width: 0; background: var(--accent); }
+.tally { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+dl { margin: 12px 0 0; }
+dt { font-weight: 600; margin-top: 12px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+dd { margin: 4px 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); color: var(--muted); }
+.auto { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 0 8px; }
+dt.fresh .auto { color: var(--accent-ink); background: var(--accent); }
+
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+footer a { color: var(--accent); }
+
+@media (max-width: 520px) {
+  .msg { max-width: 92%; }
+  .chat-foot { flex-direction: column; align-items: stretch; }
+  .doc { padding: 16px; }
+}
